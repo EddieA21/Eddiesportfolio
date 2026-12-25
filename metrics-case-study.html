@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A case study of an e-commerce activity logging pipeline using Spring Boot, MySQL, and Datadog Logs.">
+    <title>E-commerce Activity Logs &amp; Datadog | Eddie Ahiati</title>
+    <link rel="icon" href="images/Myfavicon.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .metrics-page {
+            --accent: #00ff99;
+            --muted: #b7c2cf;
+            --panel: rgba(255, 255, 255, 0.045);
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 32px 22px 72px;
+            color: #f8fafc;
+            line-height: 1.7;
+        }
+
+        .metrics-page a { color: var(--accent); }
+        .metrics-page .back-link { display: inline-block; margin-bottom: 30px; text-decoration: none; }
+        .metrics-page .eyebrow { color: var(--accent); font-size: .85rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+        .metrics-page h1 { margin: 8px 0 12px; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.12; }
+        .metrics-page .lead { max-width: 820px; color: var(--muted); font-size: 1.12rem; }
+        .metrics-page .badges { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 34px; }
+        .metrics-page .badge { padding: 5px 12px; border: 1px solid rgba(0, 255, 153, .35); border-radius: 999px; color: #d7fbea; font-size: .88rem; }
+        .metrics-page h2 { margin: 48px 0 14px; padding-bottom: 9px; border-bottom: 1px solid rgba(0, 255, 153, .5); font-size: 1.7rem; }
+        .metrics-page h3 { margin: 0 0 8px; font-size: 1.08rem; }
+        .metrics-page p, .metrics-page li { color: var(--muted); }
+        .metrics-page .panel { padding: 22px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; background: var(--panel); }
+        .metrics-page .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+        .metrics-page .flow-step { position: relative; min-height: 150px; padding: 18px; border: 1px solid rgba(0, 255, 153, .25); border-radius: 12px; background: rgba(0, 255, 153, .045); }
+        .metrics-page .flow-step:not(:last-child)::after { content: "→"; position: absolute; top: 45%; right: -15px; z-index: 1; color: var(--accent); font-size: 1.2rem; }
+        .metrics-page .step-number { display: block; margin-bottom: 8px; color: var(--accent); font-weight: 800; }
+        .metrics-page .two-column, .metrics-page .screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .metrics-page .scope-grid { align-items: stretch; }
+        .metrics-page .scope-card { display: flex; height: 100%; box-sizing: border-box; flex-direction: column; }
+        .metrics-page .two-column ul { padding-left: 20px; }
+        .metrics-page code { overflow-wrap: anywhere; color: #d7fbea; }
+        .metrics-page pre { overflow-x: auto; padding: 16px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 10px; background: #080d12; color: #e2e8f0; }
+        .metrics-page pre code { color: inherit; }
+        .metrics-page .note { border-left: 4px solid var(--accent); }
+        .metrics-page .screenshot-card { margin: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #080d12; }
+        .metrics-page .screenshot-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #080d12; color: var(--muted); }
+        .metrics-page .screenshot-card figcaption { padding: 12px 16px; color: #f8fafc; font-weight: 700; }
+        .metrics-page .caption { grid-column: 1 / -1; margin: 0 0 5px; color: #f8fafc; font-weight: 700; }
+        .metrics-page .status-label { display: inline-block; margin-bottom: 8px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+        @media (max-width: 760px) {
+            .metrics-page .flow { grid-template-columns: 1fr; }
+            .metrics-page .flow-step { min-height: 0; }
+            .metrics-page .flow-step:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -21px; }
+            .metrics-page .two-column, .metrics-page .screenshots { grid-template-columns: 1fr; }
+            .metrics-page .scope-card { height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <main class="metrics-page">
+        <a href="index.html#projects" class="back-link">← Back to Projects</a>
+
+        <header>
+            <div class="eyebrow">Personal project · Observability</div>
+            <h1>E-commerce Activity Logs &amp; Datadog</h1>
+            <p class="lead">A small end-to-end observability project connecting real events/actions in my e-commerce application to a protected logging API, MySQL storage, and Datadog Logs.</p>
+            <div class="badges" aria-label="Project technologies">
+                <span class="badge">Java · Spring Boot</span>
+                <span class="badge">MySQL</span>
+                <span class="badge">Datadog API</span>
+                <span class="badge">Postman</span>
+                <span class="badge">Render</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Project overview</h2>
+            <p>I wanted to work with application events in a realistic flow rather than manually creating every record in Postman. I connected the e-commerce backend to a separate Spring Boot collector so successful store activity can be recorded, queried, and explored as logs.</p>
+            <p>The collector saves events to its own MySQL <code>metrics_logs</code> table. When a Datadog API key is configured on the collector, it also sends the saved records to Datadog Logs. The Datadog key stays server-side and is never placed in the storefront or browser.</p>
+        </section>
+
+        <section>
+            <h2>How the event pipeline works</h2>
+            <div class="flow" aria-label="Event flow from e-commerce to Datadog Logs">
+                <div class="flow-step"><span class="step-number">01 · Store</span><h3>Business activity</h3><p>Registration, login, cart changes, and checkout/payment outcomes create structured events after the relevant action succeeds.</p></div>
+                <div class="flow-step"><span class="step-number">02 · Send</span><h3>Authenticated request</h3><p>The backend sends the event to the collector over HTTPS with the shared secret in the <code>X-Service-Token</code> header.</p></div>
+                <div class="flow-step"><span class="step-number">03 · Persist</span><h3>MySQL record</h3><p>The collector assigns a timestamp and stores the event in its separate <code>metricsdb.metrics_logs</code> table.</p></div>
+                <div class="flow-step"><span class="step-number">04 · Explore</span><h3>Datadog Logs</h3><p>If the API is configured properly, the collector forwards the saved record to the Datadog Logs intake API for search in Logs Explorer.</p></div>
+            </div>
+            <div class="panel">
+                <strong>Example event types</strong>
+                <p><code>user_registered</code>, <code>user_logged_in</code>, <code>cart_item_added</code>, <code>checkout_payment_initiated</code>, <code>payment_succeeded</code>, and <code>payment_failed</code>.</p>
+                <p>Events contain operational context such as event type and relevant record IDs—not passwords, payment credentials, or the Datadog API key.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>How I test and troubleshoot it</h2>
+            <div class="two-column">
+                <div class="panel">
+                    <h3>Postman checks</h3>
+                    <p>The collector exposes a public <code>/health</code> check, but its data endpoints require the private service token. An authenticated Postman request can read records or submit a test batch:</p>
+                    <pre><code>GET https://COLLECTOR-URL/api/metrics
+X-Service-Token: {{METRICS_SERVICE_TOKEN}}</code></pre>
+                    <p>Without the correct token, the protected route returns <code>401 Unauthorized</code>. Feel free to contact me for a live demo since I cannot publish the token here for security reasons.</p>
+                </div>
+                <div class="panel">
+                    <h3>Evidence-based validation</h3>
+                    <ul>
+                        <li>Trigger a fresh action in the storefront; earlier events are not replayed automatically.</li>
+                        <li>Check the store and collector deployment logs for delivery or configuration errors.</li>
+                        <li>Use an authenticated Postman <code>GET</code> to confirm collector records.</li>
+                        <li>Query MySQL to confirm persistence, then search Datadog Logs Explorer for the service and source.</li>
+                        <li>If a database row exists but the Datadog log does not, verify the collector’s API key and Datadog site.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project evidence</h2>
+            <p class="caption">These are a few screenshots of the working project;</p>
+            <div class="screenshots">
+                <figure class="screenshot-card">
+                    <img src="images/storefront.png" alt="E-commerce storefront showing a sample store activity" loading="lazy">
+                    <figcaption>Store activity</figcaption>
+                </figure>
+                <figure class="screenshot-card">
+                    <img src="images/postman-verification.png" alt="Postman request and response confirming the collector API works" loading="lazy">
+                    <figcaption>Postman verification</figcaption>
+                </figure>
+                <figure class="screenshot-card">
+                    <img src="images/mysql-persistence.png" alt="MySQL query result showing a saved metrics log" loading="lazy">
+                    <figcaption>MySQL persistence</figcaption>
+                </figure>
+                <figure class="screenshot-card">
+                    <img src="images/datadog-logs.png" alt="Datadog Logs Explorer showing an e-commerce activity event" loading="lazy">
+                    <figcaption>Datadog Logs Explorer</figcaption>
+                </figure>
+                <figure class="screenshot-card">
+                    <img src="images/datadog-apm.png" alt="Datadog APM traces for the e-commerce application, add after setup" loading="lazy">
+                    <figcaption>Datadog APM · add after setup</figcaption>
+                </figure>
+                <figure class="screenshot-card">
+                    <img src="images/deployed-infrastructure-monitoring.png" alt="Deployed Render service showing infrastructure health and monitoring" loading="lazy">
+                    <figcaption>Deployed infrastructure monitoring</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>Scope</h2>
+            <div class="two-column scope-grid">
+                <div class="panel scope-card">
+                    <span class="status-label">Implemented</span>
+                    <h3>Logs pipeline</h3>
+                    <p>This project currently demonstrates structured event ingestion, MySQL persistence, token-protected API access, and forwarding to Datadog Logs. The log delivery is best-effort: a Datadog delivery problem does not undo a successful database write.</p>
+                </div>
+                <div class="panel scope-card">
+                    <span class="status-label">Implemented</span>
+                    <h3>Deployed service infrastructure</h3>
+                    <p>The collector runs as a Docker-based Render service and connects to a separate managed MySQL database. A public health endpoint and Render service logs provide basic checks for availability, startup, and runtime issues.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>What I learned</h2>
+            <ul>
+                <li>Trace an event across separate services and verify each hand-off instead of assuming a successful store action reached the collector.</li>
+                <li>Keep observability credentials server-side and require authentication for APIs that expose stored records.</li>
+                <li>Separate the business transaction from best-effort telemetry delivery so a logging outage does not block the customer flow.</li>
+                <li>Use application logs, HTTP status codes, SQL, and Datadog search together to narrow down where an issue occurs.</li>
+            </ul>
+        </section>
+
+        <a href="index.html#projects" class="back-link">← Back to Projects</a>
+    </main>
+</body>
+</html>

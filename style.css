@@ -587,6 +587,10 @@ form{
     justify-content:space-between;
 }
 
+.project_view > a.no_dec:only-child {
+    margin-left: auto;
+}
+
 .visit_link{
     font-weight: bold;
     color: #00ff99;
