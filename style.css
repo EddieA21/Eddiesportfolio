@@ -767,30 +767,46 @@ iframe{
 }
 
 .tech_box{
-    display: flex;
-    height: 80%;
-    flex-wrap: nowrap;
-    justify-content: space-evenly;
-    align-items: center;
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 2.6rem;
+    align-content: center;
+    gap: .5rem;
+    padding: 0 .75rem .75rem;
 }
 
 .tech_stack{
-    font-size: 1.1rem;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: .35rem .4rem;
+    font-size: clamp(.72rem, .9vw, .9rem);
+    line-height: 1.15;
     color: #ffffff;
-    font-weight: bold;
+    font-weight: 650;
     opacity: 1;
     text-align: center;
-    padding: 5px;
-    transition: transform 0.2s ease;
-    border: 1px solid rgb(54, 54, 54);
-    border-radius: 5px;
-    margin: 5px;
+    transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+    border: 1px solid rgba(0, 255, 153, .2);
+    border-radius: 8px;
+    background: rgba(0, 255, 153, .055);
+    box-sizing: border-box;
+}
+
+.tech_stack:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 255, 153, .55);
+    background: rgba(0, 255, 153, .12);
 }
 
 .stack_text{
     font-size: 1rem;
     text-align: center;
-    margin-top: 1rem;
+    margin: .75rem 0 .4rem;
+    line-height: 1.2;
 }
 
 .solo_color{
@@ -947,6 +963,9 @@ iframe{
 }
 
 .box3{
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
     background:rgb(22, 22, 29);
     border: 1px solid rgb(54, 54, 54);
 }
@@ -997,13 +1016,18 @@ iframe{
 }
 
 .journeyImage_flex{
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
+    display: grid;
+    align-self: flex-start;
+    min-width: 0;
+    flex: 0 0 calc(50% - 7.5px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
 }
 
 .journey_images {
-    width: 47%;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
     border-radius: 12px;
     object-fit: cover;
 }
@@ -1058,6 +1082,15 @@ iframe{
     .projects_container,
     .experience_container {
         grid-template-columns: 1fr;
+    }
+
+    .tech_box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journeyImage_flex {
+        width: 100%;
+        flex: 0 1 auto;
     }
     
    
