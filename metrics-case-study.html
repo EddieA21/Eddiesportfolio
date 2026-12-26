@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A case study of an e-commerce activity logging pipeline using Spring Boot, MySQL, and Datadog Logs.">
-    <title>E-commerce Activity Logs &amp; Datadog | Eddie Ahiati</title>
+    <meta name="description" content="A case study of an e-commerce activity logging pipeline using Spring Boot, MySQL, and Datadog Logs, with planned Synthetic API and browser checks.">
+    <title>E-commerce Activity Logs &amp; Datadog Synthetics | Eddie Ahiati</title>
     <link rel="icon" href="images/Myfavicon.png">
     <link rel="stylesheet" href="style.css">
     <style>
@@ -99,8 +99,8 @@
 
         <header>
             <div class="eyebrow">Personal project · Observability</div>
-            <h1>E-commerce Activity Logs &amp; Datadog</h1>
-            <p class="lead">A small end-to-end observability project connecting real events/actions in my e-commerce application to a protected logging API, MySQL storage, and Datadog Logs.</p>
+            <h1>E-commerce Activity Logs &amp; Datadog Synthetics</h1>
+            <p class="lead">A personal project connecting e-commerce events to a protected logging API, MySQL, and Datadog Logs. Synthetic API and browser checks for the storefront are planned; their results are pending Datadog setup and manual verification.</p>
             <div class="badges" aria-label="Project technologies">
                 <span class="badge">Java · Spring Boot</span>
                 <span class="badge">MySQL</span>
@@ -156,7 +156,7 @@ X-Service-Token: {{METRICS_SERVICE_TOKEN}}</code></pre>
 
         <section>
             <h2>Project evidence</h2>
-            <p class="caption">These are a few screenshots of the working project;</p>
+            <p class="caption">Existing cards show project evidence.</p>
             <div class="screenshots">
                 <figure class="screenshot-card">
                     <img src="images/storefront.png" alt="E-commerce storefront showing a sample store activity" loading="lazy">
@@ -175,12 +175,12 @@ X-Service-Token: {{METRICS_SERVICE_TOKEN}}</code></pre>
                     <figcaption>Datadog Logs Explorer</figcaption>
                 </figure>
                 <figure class="screenshot-card">
-                    <img src="images/datadog-apm.png" alt="Datadog APM traces for the e-commerce application, add after setup" loading="lazy">
-                    <figcaption>Datadog APM · add after setup</figcaption>
+                    <img src="images/datadog_APM.png" alt="Datadog APM traces for the e-commerce application, add after setup" loading="lazy">
+                    <figcaption>Datadog APM</figcaption>
                 </figure>
                 <figure class="screenshot-card">
-                    <img src="images/deployed-infrastructure-monitoring.png" alt="Deployed Render service showing infrastructure health and monitoring" loading="lazy">
-                    <figcaption>Deployed infrastructure monitoring</figcaption>
+                    <img src="images/datadog-synthetics-results.png" alt="Placeholder for a sanitized Datadog Synthetic API and browser results screenshot after both tests pass" loading="lazy">
+                    <figcaption>Datadog Synthetic results</figcaption>
                 </figure>
             </div>
         </section>
@@ -194,9 +194,9 @@ X-Service-Token: {{METRICS_SERVICE_TOKEN}}</code></pre>
                     <p>This project currently demonstrates structured event ingestion, MySQL persistence, token-protected API access, and forwarding to Datadog Logs. The log delivery is best-effort: a Datadog delivery problem does not undo a successful database write.</p>
                 </div>
                 <div class="panel scope-card">
-                    <span class="status-label">Implemented</span>
-                    <h3>Deployed service infrastructure</h3>
-                    <p>The collector runs as a Docker-based Render service and connects to a separate managed MySQL database. A public health endpoint and Render service logs provide basic checks for availability, startup, and runtime issues.</p>
+                    <span class="status-label">Planned</span>
+                    <h3>Datadog Synthetic checks</h3>
+                    <p>The planned coverage is one managed-location API test for public <code>GET /products</code> (HTTP 200 and a valid non-empty JSON catalog) plus a browser check for the Morrow page landmark, completed <code>#product-grid</code> loading, and at least one <code>.product-card</code>.</p>
                 </div>
             </div>
         </section>
